@@ -25,7 +25,7 @@
 static inline size_t num_pages_contiguous(struct page **pages, size_t nr_pages)
 {
 	struct page *cur_page = pages[0];
-	unsigned long section = memdesc_section((memdesc_flags_t){ .f = cur_page->flags });
+	unsigned long section = memdesc_section((memdesc_flags_t){ .f = bpm_page_flags(cur_page) });
 	size_t i;
 
 	for (i = 1; i < nr_pages; i++) {
@@ -35,7 +35,7 @@ static inline size_t num_pages_contiguous(struct page **pages, size_t nr_pages)
 		 * In unproblematic kernel configs, page_to_section() == 0 and
 		 * the whole check will get optimized out.
 		 */
-		if (memdesc_section((memdesc_flags_t){ .f = cur_page->flags }) != section)
+		if (memdesc_section((memdesc_flags_t){ .f = bpm_page_flags(cur_page) }) != section)
 			break;
 	}
 

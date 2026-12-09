@@ -11,10 +11,14 @@
   #endif
 #endif /* EMPTY_VMA_FLAGS */
 
-#ifdef BPM_NUM_PAGES_CONTIGUOUS_NOT_PRESENT
+#ifdef BPM_MEMDESC_FLAGS_T_NOT_PRESENT
 typedef struct {
 	unsigned long f;
 } memdesc_flags_t;
+/* struct page::flags is a plain unsigned long here */
+#define bpm_page_flags(page) ((page)->flags)
+#else
+#define bpm_page_flags(page) ((page)->flags.f)
 #endif
 
 #endif /* _BACKPORT_LINUX_MM_TYPES_H */
