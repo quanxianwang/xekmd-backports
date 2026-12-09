@@ -4,6 +4,7 @@
 #define __BACKPORT_LINUX_MEMREMAP_H
 
 #include_next <linux/memremap.h>
+#include <linux/mm_types.h>
 
 #ifdef BPM_FOLIO_ZONE_DEVICE_DATA_NOT_PRESENT
 struct folio;
@@ -60,10 +61,14 @@ static inline void backport_zone_device_folio_init(struct folio *folio,
 
 	for (i = 0; i < (1UL << order); i++, page++) {
 		/* Clear possible order (as old page[1]), PG_head and PG_locked */
-		page->flags &= ~0xffUL;
+		bpm_page_flags(page) &= ~0xffUL;
 		page->mapping = NULL;
 		/* Also clears a stale compound_head */
+#ifdef BPM_STRUCT_PAGE_PGMAP_NOT_PRESENT
+		((struct folio *)page)->pgmap = pgmap;
+#else
 		page->pgmap = pgmap;
+#endif
 		page->share = 0;
 		VM_WARN_ON_ONCE_PAGE(page_ref_count(page), page);
 	}
