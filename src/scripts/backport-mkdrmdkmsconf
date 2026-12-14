@@ -147,6 +147,10 @@ sed -e '/^DEL/d' -e 's/^\t*//' <<EOF
 			echo "false"
 			return
 		fi
+		kver_short=\$(echo "\$kernelver" | cut -d. -f1,2)
+		case "\$kver_short" in
+		5.15|6.6|6.7) echo "true"; return ;;
+		esac
 		KSRC="/usr/src/kernels/\$kernelver"
 		if [ ! -d "\$KSRC" ]; then
 			KSRC="/lib/modules/\$kernelver/build"
