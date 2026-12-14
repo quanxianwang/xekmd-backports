@@ -41,18 +41,6 @@ AC_DEFUN([AC_XE_I2C_SUPPORTED], [
 				[xe_i2c_ok=yes], [])
 		fi
 
-		dnl (c) Anolis 6.6 kernels: the CRI i2c-designware series (generic
-		dnl     polling, polling by default, Intel Xe quirk) is carried by
-		dnl     the kernel, but the upstream form of the accessors patch
-		dnl     keeps __i2c_dw_read_intr_mask() static inline, so the marker
-		dnl     symbol is never exported. Recognise the kernel by its
-		dnl     release string instead.
-		if test "x$xe_i2c_ok" != "xyes"; then
-			if grep -q 'UTS_RELEASE.*anolis' "$LINUX_OBJ/include/generated/utsrelease.h" 2>/dev/null; then
-				xe_i2c_ok=yes
-			fi
-		fi
-
 		if test "x$xe_i2c_ok" != "xyes"; then
 			AC_DEFINE(BPM_XE_I2C_NOT_SUPPORTED, 1,
 				[i2c-designware lacks Intel Xe polling/quirk; disable xe_i2c])
